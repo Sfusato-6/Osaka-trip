@@ -386,7 +386,7 @@ document.querySelectorAll("#nav button").forEach(function(b){b.addEventListener(
 window.addEventListener("hashchange",function(){var t=location.hash.slice(1);if(t&&t!==cur)showTab(t)});
 
 /* ---------- 살 것 목록 (Firebase Firestore REST, 로그인 없음) ---------- */
-var FB={projectId:"__PROJECT_ID__",apiKey:"__API_KEY__"};
+var FB={projectId:"osaka-trip-d38bf",apiKey:"AIzaSyBkmoFgVf8ruIfwQ1njJiDQ0lNWnvc3NFM"};
 var FBOK=FB.projectId.indexOf("__")<0&&FB.apiKey.indexOf("__")<0;
 var BASE="https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents/items";
 function getDev(){var d=store("dev");if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,10);store("dev",d)}return d}
