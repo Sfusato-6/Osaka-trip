@@ -98,13 +98,7 @@ textarea{resize:vertical;min-height:64px}
 <main>
  <section class="page on" id="page-schedule"><div class="wrap" id="sched"></div></section>
  <section class="page" id="page-shop"><div class="wrap" id="shop"></div></section>
- <section class="page" id="page-map">
-  <div id="mapwrap"><svg id="msvg"></svg>
-   <div id="mbar"></div>
-   <div id="zoom"><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button><button id="zfit" aria-label="전체 보기" style="font-size:13px">전체</button></div>
-   <div id="pop"></div>
-  </div>
- </section>
+ <section class="page" id="page-map" style="padding:0"><iframe id="gmap" title="구글 지도" src="https://www.google.com/maps/d/embed?mid=12D3EDyGRjxSjybwikaFDeIoOA2tQhdA&z=13" style="position:absolute;inset:0;width:100%;height:calc(100% - 44px);border:0" loading="lazy" allowfullscreen></iframe><a href="https://www.google.com/maps/d/viewer?mid=12D3EDyGRjxSjybwikaFDeIoOA2tQhdA" target="_blank" rel="noopener" style="position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;background:#fff;border-top:1px solid var(--line);color:#1d4ed8;text-decoration:none;font-size:14px">구글 지도 앱·웹에서 크게 열기 ↗</a></section>
  <section class="page" id="page-tips"><div class="wrap" id="tips"></div></section>
 </main>
 <button id="fab" class="pri" style="display:none">＋ 살 것 추가</button>
@@ -204,7 +198,7 @@ function renderSched(){
   if(e.w)el.appendChild(h("div",{class:"w",text:"⚠ "+e.w}));
   if(e.p){var p=PBY[e.p];
    el.appendChild(h("a",{class:"btn",href:gm(p.gq),target:"_blank",rel:"noopener",text:"구글 지도"}));
-   el.appendChild(h("button",{class:"btn",onclick:function(){showTab("map");focusPin(e.p)},text:"지도에서 보기"}))}
+   el.appendChild(h("button",{class:"btn",onclick:function(){showTab("map")},text:"지도 탭 열기"}))}
   tl.appendChild(el)});
  R.appendChild(tl);
  R.appendChild(h("div",{class:"card"},h("h2",{text:"🎫 오사카 주유패스 (검토 중)"}),
@@ -378,7 +372,7 @@ function showTab(t){
  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="page-"+t)});
  document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
  document.getElementById("fab").style.display=t==="shop"?"block":"none";
- if(t==="map")ensureMap();
+ 
  if(location.hash!=="#"+t)try{location.hash=t}catch(e){}
 }
 document.querySelectorAll("#nav button").forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.t)})});
