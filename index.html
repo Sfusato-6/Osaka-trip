@@ -400,9 +400,9 @@ function loadItems(){
 function renderShop(){
  var R=document.getElementById("shop");R.textContent="";
  var who=h("div",{class:"who"},h("span",{text:"나는"}));
- var sel=h("select",{onchange:function(){me=sel.value;store("who",me)}});
+ var sel=h("select",{onchange:function(){me=sel.value;store("who",me);renderShop()}});
  sel.appendChild(h("option",{value:"",text:"선택하세요"}));WHO.forEach(function(w){sel.appendChild(h("option",{value:w,text:w}))});sel.value=me;
- who.appendChild(sel);who.appendChild(h("span",{class:"note",text:"모든 목록은 5명이 같이 봅니다."}));
+ who.appendChild(sel);who.appendChild(h("span",{class:"note",text:me?"내 이름의 항목은 어느 기기에서든 수정할 수 있어요.":"이름을 고르면 내 항목을 수정할 수 있어요."}));
  R.appendChild(who);
  var chips=h("div",{class:"chips"});
  [["all","전체 "+items.length]].concat(WHO.map(function(w){return[w,w+" "+items.filter(function(i){return i.who===w}).length]})).forEach(function(a){
@@ -421,7 +421,7 @@ function renderShop(){
 }
 function safeUrl(u){return typeof u==="string"&&/^https:\/\//i.test(u)?u:null}
 function itemCard(it){
- var own=it.ownerId&&it.ownerId===myId;
+ var own=!!me&&it.who===me;
  var c=h("div",{class:"card item"+(it.done?" done":"")});
  if(typeof it.photo==="string"&&it.photo.indexOf("data:image/jpeg;base64,")===0){var im=h("img",{src:it.photo,alt:"사진"});im.addEventListener("click",function(){var lb=document.getElementById("lightbox");lb.querySelector("img").src=im.src;lb.classList.add("on")});c.appendChild(im)}
  var b=h("div",{class:"b"});
