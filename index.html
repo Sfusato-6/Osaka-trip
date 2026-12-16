@@ -263,12 +263,17 @@ var TIPS=[
  "여행자 보험은 출발 전에 가입하세요. 병원 영수증은 반드시 보관합니다."]}
 ];
 var CHK=["여권 수령 확인","Visit Japan Web 등록·QR 캡처","항공권·호텔 예약 확인서 캡처","환전·해외 결제 카드 준비","eSIM/유심/로밍","변환 어댑터와 보조배터리","치이카와 파크 스토어 입장권 확인","카이유칸 사전 예매","산타마리아 운항 확인","여행자 보험","치이카와 베이커리 2월분 판매일 확인·예매"];
+var TODO=["카이유칸 e티켓 예매: 2/20(토) 성인 3,200엔. 산타마리아 세트권(4,300엔~)과 가격 비교","치이카와 베이커리 예매 준비: 갈 인원과 희망 시간 정하기, 3D Secure 되는 카드 준비","호텔 한신에 문의: 남성 대욕장(7층)이 2월에 여는지"];
+function chkCard(title,list,key){
+ var c=h("div",{class:"card chk"},h("h2",{text:title}));
+ var saved={};try{saved=JSON.parse(store(key)||"{}")}catch(e){}
+ list.forEach(function(t,i){var cb=h("input",{type:"checkbox",style:"flex:none"});cb.checked=!!saved[i];cb.addEventListener("change",function(){saved[i]=cb.checked;store(key,JSON.stringify(saved))});c.appendChild(h("label",null,cb,h("span",{text:t})))});
+ return c;
+}
 function renderTips(){
  var R=document.getElementById("tips");R.textContent="";
- var c=h("div",{class:"card chk"},h("h2",{text:"✅ 출발 전 체크 (내 폰에만 저장)"}));
- var saved={};try{saved=JSON.parse(store("chk")||"{}")}catch(e){}
- CHK.forEach(function(t,i){var cb=h("input",{type:"checkbox"});cb.checked=!!saved[i];cb.addEventListener("change",function(){saved[i]=cb.checked;store("chk",JSON.stringify(saved))});c.appendChild(h("label",null,cb,h("span",{text:t})))});
- R.appendChild(c);
+ R.appendChild(chkCard("📌 ToDo: 추후 확인 (내 폰에만 저장)",TODO,"todo"));
+ R.appendChild(chkCard("✅ 출발 전 체크 (내 폰에만 저장)",CHK,"chk"));
  TIPS.forEach(function(s,i){
   var d=h("details",{class:"card tipsec"},h("summary",{text:s.t}));if(i===0)d.open=true;
   var ul=h("ul");s.l.forEach(function(x){ul.appendChild(h("li",{text:x}))});d.appendChild(ul);
